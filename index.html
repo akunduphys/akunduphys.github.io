@@ -1081,6 +1081,18 @@
   </section>
 
   <!-- CONTACT -->
+  <section id="contact-form" aria-labelledby="contact-form-heading">
+    <h3 id="contact-form-heading">Send an anonymous message</h3>
+    <p>No name or email is needed. Formspree receives the message and the sender's IP address, and forwards the message to me.</p>
+    <form action="https://formspree.io/f/xvkrypjq" method="POST">
+      <label for="cf-message">Message</label><br>
+      <textarea id="cf-message" name="message" rows="6" cols="60" required></textarea><br>
+      <!-- spam trap: real visitors leave this empty -->
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
   <section id="contact" aria-labelledby="contact-heading">
     <h2 id="contact-heading">Contact</h2>
     <div class="contact-block" itemscope itemtype="https://schema.org/Person">
