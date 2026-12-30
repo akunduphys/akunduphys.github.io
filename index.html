@@ -705,106 +705,11 @@
 
     <p>I hold a <strong>Ph.D. in Physics from ICTS-TIFR</strong> (2019, dissertation on analytically tractable models of one-dimensional anomalous heat transport) and an <strong>M.Sc. in Physics from IIT Kanpur</strong> (2013). I believe science is for the exploration of ideas and continuous learning, and I enjoy cross-disciplinary thinking within physics.</p>
 
-    <!-- VENN DIAGRAM: Research Trajectory -->
-    <figure class="venn-figure" aria-label="Conceptual map of research trajectory">
-      <!--
-        GEOMETRY (SVG units):
-          r = 130, circle spacing = 110 (deeply overlapping)
-          PhD  (bottom-left):  cx=200, cy=320
-          PD1  (bottom-right): cx=400, cy=320
-          PD2  (top-center):   cx=300, cy=130  (320 - 110*sin60*1.7 ≈ 130)
-
-          Triple centroid: (300, 257)
-
-          Exclusive zone centres (opposite side from other circles):
-            PhD  exclusive: push toward bottom-left  → (155, 365)
-            PD1  exclusive: push toward bottom-right → (445, 365)
-            PD2  exclusive: push upward              → (300,  75)
-
-          Pairwise overlap midpoints:
-            PhD∩PD1: midpt(200,320)→(400,320) = (300, 338)
-            PhD∩PD2: midpt(200,320)→(300,130) = (220, 205)
-            PD1∩PD2: midpt(400,320)→(300,130) = (380, 205)
-      -->
-      <!--
-        r=140, centre spacing=90 → overlap = 140+140-90 = 190px deep (≈68% of diameter)
-        PhD  cx=255, cy=310
-        PD1  cx=345, cy=310   (dx=90)
-        PD2  cx=300, cy=232   (dy=78, equilateral-ish at this spacing)
-        centroid = (300, 284)
-
-        Exclusive zone vectors (unit vec away from other two centres, scaled by ~80):
-          PhD:  away from PD1(+x) and PD2(+x,−y)  → push −x,+y  → (175, 360)
-          PD1:  away from PhD(−x) and PD2(−x,−y)  → push +x,+y  → (425, 360)
-          PD2:  away from PhD(+x,+y) and PD1(−x,+y)→ push 0,−y  → (300, 145)
-
-        Pairwise midpoints (halfway between centre pairs):
-          PhD∩PD1: (300, 310)  label at y=326
-          PhD∩PD2: (277, 271)  label at that spot
-          PD1∩PD2: (322, 271)  label at that spot
-      -->
-      <svg viewBox="60 55 480 390" xmlns="http://www.w3.org/2000/svg" class="venn-svg" role="img">
-        <title>Research Trajectory Map</title>
-        <defs>
-          <radialGradient id="gPhD" cx="40%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#5bb8e8" stop-opacity="0.65"/>
-            <stop offset="100%" stop-color="#2a80b9" stop-opacity="0.48"/>
-          </radialGradient>
-          <radialGradient id="gPD1" cx="60%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#e8608a" stop-opacity="0.65"/>
-            <stop offset="100%" stop-color="#c0185a" stop-opacity="0.48"/>
-          </radialGradient>
-          <radialGradient id="gPD2" cx="50%" cy="35%" r="60%">
-            <stop offset="0%" stop-color="#f5c842" stop-opacity="0.70"/>
-            <stop offset="100%" stop-color="#c8960a" stop-opacity="0.52"/>
-          </radialGradient>
-        </defs>
-
-        <!-- THREE CIRCLES — r=140, spacing=166 → overlap=114px (40% less than before) -->
-        <!-- PhD  cx=217, cy=330   PD1  cx=383, cy=330   PD2  cx=300, cy=187 -->
-        <!-- (PD2 cy = 330 - 166*sin60 = 330 - 143.7 ≈ 186)                  -->
-        <circle cx="217" cy="330" r="140" fill="url(#gPhD)" stroke="#2a80b9" stroke-width="1.5" stroke-opacity="0.5"/>
-        <circle cx="383" cy="330" r="140" fill="url(#gPD1)" stroke="#c0185a" stroke-width="1.5" stroke-opacity="0.5"/>
-        <circle cx="300" cy="186" r="140" fill="url(#gPD2)" stroke="#c8960a" stroke-width="1.5" stroke-opacity="0.5"/>
-
-        <!-- ══ EXCLUSIVE ZONE LABELS ══ -->
-        <!-- PhD: bottom-left lobe — push ~100px from centre away from others -->
-        <text x="152" y="375" text-anchor="middle" font-family="'DM Mono',monospace" font-size="11" font-weight="700" fill="#0e3352">PhD (ICTS)</text>
-        <text x="152" y="389" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1a4a6e">Anomalous Transport</text>
-        <text x="152" y="402" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#1a4a6e">Fractional Diffusion</text>
-
-        <!-- PD1: bottom-right lobe -->
-        <text x="448" y="375" text-anchor="middle" font-family="'DM Mono',monospace" font-size="11" font-weight="700" fill="#500820">Postdoc 1 (SISSA)</text>
-        <text x="448" y="389" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6e0e2a">Integrable Hydro.</text>
-        <text x="448" y="402" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#6e0e2a">Prethermalization</text>
-
-        <!-- PD2: top lobe -->
-        <text x="300" y="117" text-anchor="middle" font-family="'DM Mono',monospace" font-size="11" font-weight="700" fill="#5a3c00">Postdoc 2 (Luxembourg)</text>
-        <text x="300" y="131" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#7a5200">Open Quantum Systems</text>
-        <text x="300" y="144" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#7a5200">Continuous Measurement</text>
-
-        <!-- ══ PAIRWISE INTERSECTION LABELS ══ -->
-        <!-- PhD∩PD1: midpt(217,330)→(383,330) = (300,330) -->
-        <text x="300" y="350" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#180a28">Macroscopic Transport</text>
-        <text x="300" y="362" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#180a28">from Micro-Models</text>
-
-        <!-- PhD∩PD2: midpt(217,330)→(300,186) = (258,258) -->
-        <text x="234" y="268" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#180a28">Trajectory-Level</text>
-        <text x="234" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#180a28">Fluctuations</text>
-
-        <!-- PD1∩PD2: midpt(383,330)→(300,186) = (341,258) -->
-        <text x="366" y="268" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#180a28">Signatures of Chaos</text>
-        <text x="366" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#180a28">&amp; Thermalization</text>
-
-        <!-- ══ CENTER: centroid of three centres = (300, 234) ══ -->
-        <text x="300" y="224" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" font-weight="700" fill="#0a0415">Non-Equilibrium</text>
-        <text x="300" y="236" text-anchor="middle" font-family="'DM Mono',monospace" font-size="10" font-weight="700" fill="#0a0415">Statistical Physics</text>
-        <text x="300" y="249" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#180828">&amp; Stochastic Thermodynamics</text>
-      </svg>
-      <figcaption class="venn-caption">
-        <em>Conceptual map of my research trajectory.</em> My work unifies classical macroscopic transport, finite-size hydrodynamics, and open quantum systems through the core lens of non-equilibrium stochastic thermodynamics.
-      </figcaption>
-    </figure>
+    <table class="strands" aria-label="Main research strands">
+      <tr><th scope="row">Anomalous transport</th><td>Heat conduction in one-dimensional chains; fractional and Lévy-walk descriptions; integrable hydrodynamics of the Toda lattice.</td></tr>
+      <tr><th scope="row">Monitored quantum systems</th><td>Quantum trajectories, spikes and stochastic non-Hermitian dynamics.</td></tr>
+      <tr><th scope="row">Kicked and prethermal systems</th><td>Randomly kicked rotors and oscillators; statistical prethermalization.</td></tr>
+    </table>
   </section>
 
   <!-- RESEARCH -->
