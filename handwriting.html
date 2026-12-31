@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic Fonts | Aritra Kundu</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=Spectral:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814; --muted: #5a5550; --faint: #9a9490; --rule: #ddd8d0;
+    --bg: #faf8f4; --cream: #f2ede4; --accent: #2b4f8c; --accent-light: #e8edf6; --highlight: #c04a1a;
+  }
+  body { font-family: 'Spectral', Georgia, serif; font-size: 17px; line-height: 1.7; color: var(--ink); background: var(--bg); max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.2rem 3rem; }
+  h1 { font-family: 'EB Garamond', Georgia, serif; font-size: 2.2rem; font-weight: 600; margin: 0 0 0.2rem; }
+  h2 { font-family: 'DM Mono', monospace; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 2.4rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); font-size: 0.95rem; }
+  nav { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); }
+  nav a { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none; color: var(--muted); margin-right: 1.1rem; }
+  nav a:hover { color: var(--accent); }
+  textarea { width: 100%; height: 11em; font: inherit; font-size: 1rem; padding: 0.6em; box-sizing: border-box; border: 1px solid var(--rule); background: #fff; }
+  .row { display: flex; flex-wrap: wrap; gap: 1.2em; align-items: end; margin: 1em 0; }
+  label { display: flex; flex-direction: column; font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); }
+  select, input { font: inherit; font-size: 0.95rem; padding: 0.3em; width: 9.5em; }
+  button { font-family: 'DM Mono', monospace; font-size: 0.8rem; letter-spacing: 0.05em; padding: 0.6em 1.3em; background: var(--accent); color: #fff; border: none; cursor: pointer; }
+  button:disabled { background: var(--faint); cursor: default; }
+  #status { color: var(--muted); min-height: 1.4em; font-size: 0.95rem; }
+  #page { width: 100%; margin-top: 1em; display: none; background: #fff; border: 1px solid var(--rule); }
+  @media print { body > *:not(#page) { display: none; } #page { border: none; } }
+</style>
+</head>
+<body>
+
+<h1>Kinetic Fonts</h1>
+<p class="muted">Type some text and get it back written by hand. Use <code>$...$</code> for maths. Blank lines start a new paragraph.
+The handwriting comes from a cosine model of letters that I fitted to EMNIST; the model itself stays on the server.</p>
+
+<h2>Write it</h2>
+
+<textarea id="text" placeholder="Type here.&#10;&#10;Energy is $E=mc^2$, and 50% of tea &amp; cake."></textarea>
+
+<div class="row">
+  <label>Package
+    <select id="package">
+      <option value="hand10_hybrid" selected>hybrid (balanced)</option>
+      <option value="hand10">full quality (slowest)</option>
+      <option value="hand10_quick">quick</option>
+      <option value="hand10_fast">fast</option>
+      <option value="hand10_free">free (blended, least regular)</option>
+    </select>
+  </label>
+  <label>Seed
+    <input type="number" id="seed" value="7" min="0" max="999999">
+  </label>
+  <label>Temperature
+    <input type="number" id="temperature" value="1" min="0" max="1" step="0.1">
+  </label>
+  <button id="write">Write it</button>
+  <button id="print" type="button" disabled>Save as PDF</button>
+</div>
+<div id="status"></div>
+<img id="page" alt="Handwritten page">
+
+<p class="muted">Temperature 0 gives identical letters, 1 gives the most variety. The same seed and settings give the same page.
+The page is rendered by a server; if it is unreachable you will see a message above.</p>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="packages.html">Software</a>
+</nav>
+
+<script>
+  // The address of the rendering server. Replace this with the HTTPS address that
+  // `tailscale serve` gives the machine that runs write/online/server.py, plus /render.
+  const RENDER_URL = "https://boson.tail8dba99.ts.net:10000/render";
+
+  const write = document.getElementById("write");
+  const printButton = document.getElementById("print");
+  const status = document.getElementById("status");
+  const page = document.getElementById("page");
+
+  write.addEventListener("click", async () => {
+    write.disabled = true;
+    status.textContent = "Writing...";
+    const form = new URLSearchParams({
+      text: document.getElementById("text").value,
+      package: document.getElementById("package").value,
+      seed: document.getElementById("seed").value,
+      temperature: document.getElementById("temperature").value,
+    });
+    try {
+      const response = await fetch(RENDER_URL, { method: "POST", body: form });
+      if (!response.ok) {
+        status.textContent = await response.text();
+        return;
+      }
+      page.src = URL.createObjectURL(await response.blob());
+      page.style.display = "block";
+      printButton.disabled = false;
+      status.textContent = "Done.";
+    } catch (error) {
+      status.textContent = "Could not reach the server: " + error;
+    } finally {
+      write.disabled = false;
+    }
+  });
+
+  printButton.addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
